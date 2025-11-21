@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Form</title>
+    <style>
+                body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #cdeaf3;
+            margin: 0;
+            padding: 40px 0;
+        }
+
+        .card {
+            width: 480px;
+            margin: auto;
+            padding: 25px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            border: 2px solid #c7e6c7;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .title {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 20px;
+            color: #2d465e;
+            font-weight: bold;
+        }
+
+        .section-title {
+            font-size: 15px;
+            font-weight: bold;
+            color: #2d465e;
+            margin-bottom: 8px;
+            border-left: 5px solid #5dac5d;
+            padding-left:8px;
+        }
+
+        legend {
+            padding: 0 10px;
+            color: #2d465e;
+            font-weight: bold;
+        }
+
+        fieldset {
+            border: 2px solid #a0bcdb;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: #f2f9ff;
+        }
+
+        label {
+            display: block;
+            margin: 0px 0 0px;
+            color: #2e353a;
+            font-weight: bold;
+        }
+
+        .row {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        .field {
+            font-size: 15px;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #2c495a;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 10px;
+            border: 1.7px solid #a8becf;
+            border-radius: 6px;
+            background: #f7fff7;
+            transition: 0.2s ease;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #6490b4;
+            box-shadow: 0 0 4px rgba(70, 140, 70, 0.4);
+        }
+
+        .column {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .column .row {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .column input,
+        .column select {
+            width: 90%;           
+        }
+
+        .radio-row label {
+            margin-right: 15px;
+            font-size: 14px;
+        }
+
+        input[type="file"] {
+            background: #ffffff;
+            border: 1.7px solid #aed49f;
+            padding: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #5385a6;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        button:hover {
+            background-color: #3f7f8f;
+        }
+
+        .input-error {
+            border: 2px solid red !important;
+        }
+
+        .input-success {
+            border: 2px solid green !important;
+        }
+
+        .error-text {
+            color: red;
+            font-size: 12px;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<form id="studentForm">
+<div class="card" role="region" aria-label="Student Information Form">
+        <h1 class="title">Student Information Form</h1>
+
+    <fieldset>
+        <legend>Personal Information</legend>
+
+        <div class="row">
+            <label class="field" for="last">Last Name:</label>
+            <input id="last" name="last" type="text" placeholder="Enter your last name">
+            <span class="error-text"></span>
+        </div>
+
+        <div class="row">
+            <label class="field" for="first">First Name:</label>
+            <input id="first" name="first" type="text" placeholder="Enter your first name">
+            <span class="error-text"></span>
+        </div>
+
+        <div class="row">
+            <label class="field" for="middle">Middle Name (Optional):</label>
+            <input id="middle" name="middle" type="text" placeholder="Enter your middle name">
+            <span class="error-text"></span>
+        </div>
+
+        <div class="column">
+            <div class="row">
+                <label class="field" for="dob">Date of Birth:</label>
+                <input id="dob" name="dob" type="date">
+                <span class="error-text"></span>
+            </div>
+
+            <div class="row">
+                <label class="field" for="Age">Age:</label>
+                <input id="Age" name="Age" type="text" placeholder="Enter your Age">
+                <span class="error-text"></span>
+            </div>
+    
+            <div class="row">
+                <label class="field" for="Gender">Gender:</label>
+                <select id="Gender" name="Gender">
+                    <option value="">Gender</option>
+                    <option value="BSIT">Male</option>
+                    <option value="BSE">Female</option>
+                </select>
+                <span class="error-text"></span>
+            </div>
+         </div>
+
+        <div class="row">
+            <label class="field" for="address">Complete Address:</label>
+            <input id="address" name="address" type="text" placeholder="Enter your address">
+            <span class="error-text"></span>
+        </div>
+
+        <div class="row">
+            <label class="field" for="email">Email Address:</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email">
+            <span class="error-text"></span>
+        </div>
+
+        <div class="row">
+            <label class="field" for="contact">Contact Number:</label>
+            <input id="contact" name="contact" type="tel" placeholder="Enter your contact number">
+            <span class="error-text"></span>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>Educational Information</legend>
+
+        <div class="row">
+            <label class="field" for="studnum">Student Number:</label>
+            <input id="studnum" name="studnum" type="text" placeholder="Enter your student number">
+            <span class="error-text"></span>
+        </div>
+
+        <div class="row">
+            <label class="field" for="course">Program:</label>
+            <select id="course" name="course">
+                <option value="">Select Program</option>
+                <option value="BSBA HRM">BSBA HRM</option>
+                <option value="BSE">BSE</option>
+                <option value="BSIT">BSIT</option>
+                <option value="BSCpE">BSCpE</option>
+                <option value="BSEd-SCI">BSEd-SCI</option>
+                <option value="BEED GEN">BEED GEN</option>
+                <option value="BECEd">BECEd</option>
+            </select>
+            <span class="error-text"></span>
+        </div>
+
+        <div class="column">
+            <div class="row">
+                <label class="field" for="year">Year:</label>
+                <select id="year" name="year">
+                    <option value="">Select Year</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+                <span class="error-text"></span>
+            </div>
+
+            <div class="row">
+                <label class="field" for="section">Section:</label>
+                <select id="section" name="section">
+                    <option value="">-- Select Section --</option>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>C</option>
+                    <option>D</option>
+                </select>
+                <span class="error-text"></span>
+            </div>
+        </div>
+
+    </fieldset>
+
+    <fieldset>
+        <legend>Upload a Picture</legend>
+        <input type="file" id="Pic" accept="image/*">
+        <span class="error-text"></span>
+    </fieldset>
+
+    <div class="row submit-row">
+        <button type="submit">Submit</button>
+    </div>
+
+</div>
+</form>
+
+<script>
+    document.getElementById("studentForm").addEventListener("submit", function (event) {
+
+        event.preventDefault();
+        let valid = true;
+        let firstErrorField = null;
+    
+        document.getElementById("dob").addEventListener("change", function () {
+            const dob = new Date(this.value);
+            const today = new Date();
+            if (isNaN(dob)) return;
+            let age = today.getFullYear() - dob.getFullYear();
+            const month = today.getMonth() - dob.getMonth();
+
+            if (month < 0 || (month === 0 && today.getDate() < dob.getDate())) {
+                age--;
+            }
+            document.getElementById("Age").value = age;
+            document.getElementById("Age").disabled = true;
+        });
+
+            document.querySelectorAll(".error-text").forEach(e => e.textContent = "");
+
+            const setError = (fieldId, message) => {
+                const input = document.getElementById(fieldId);
+                const errorText = input.nextElementSibling;
+                errorText.textContent = message;
+                input.classList.add("input-error");
+                input.classList.remove("input-success");
+                if (!firstErrorField) firstErrorField = input;
+                valid = false;
+            };
+
+            const fields = [
+                { id: "last", msg: "Last name is required." },
+                { id: "first", msg: "First name is required." },
+                { id: "Age", msg: "Age is required." },
+                { id: "Gender", msg: "Gender is required." },
+                { id: "dob", msg: "Date of Birth is required." },
+                { id: "address", msg: "Address is required." },
+                { id: "email", msg: "Email is required." },
+                { id: "contact", msg: "Contact number is required." },
+                { id: "studnum", msg: "Student number is required." },
+                { id: "course", msg: "Program is required." },
+                { id: "year", msg: "Year level is required." },
+                { id: "section", msg: "Section is required." }
+            ];
+
+            fields.forEach(f => {
+                const input = document.getElementById(f.id);
+                if (input.value.trim() === "") {
+                    setError(f.id, f.msg);
+                } else {
+                    input.classList.remove("input-error");
+                    input.classList.add("input-success");
+                }
+            });
+
+            const emailInput = document.getElementById("email");
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailInput.value.trim() && !emailPattern.test(emailInput.value.trim())) {
+                setError("email", "Enter a valid email address.");
+            }
+
+            const stud = document.getElementById("studnum");
+            const studPattern = /^\d{2}-\d{5}$/;
+            if (stud.value.trim() && !studPattern.test(stud.value.trim())) {
+                setError("studnum", "Format must be: 24-34567");
+            }
+
+            const pic = document.getElementById("Pic");
+            const picError = pic.nextElementSibling;
+            if (pic.files.length === 0) {
+                picError.textContent = "Please upload a photo.";
+                pic.classList.add("input-error");
+                valid = false;
+                if (!firstErrorField) firstErrorField = pic;
+            } else {
+                pic.classList.add("input-success");
+            }
+
+            if (!valid) {
+                firstErrorField.focus();
+                return;
+            }
+
+            if (confirm("Are you sure that all of the information above is correct?")) {
+                alert("Form submitted successfully!");
+                this.reset();
+                document.getElementById("Age").value = "";
+
+                document.querySelectorAll("input, select").forEach(el => {
+                    el.classList.remove("input-success");
+                    el.classList.remove("input-error");
+                });
+            }
+        });
+</script>
+</body>
+</html>
